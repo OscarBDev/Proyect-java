@@ -8,14 +8,29 @@ package proyectojava;
 import java.util.Scanner;
 
 public class Psicologo extends Empleado {
+    private String especialidad;
+    private String areaEvaluacion;
 
-    
-    public void leer(Scanner sc) {
-        super.leer(sc);
+    public Psicologo() {
+        super();
+        especialidad = "";
+        areaEvaluacion = "";
     }
 
- 
+    @Override
+    public void leer() {
+             Scanner sc=new Scanner(System.in);
+        super.leer();
+        System.out.print("Especialidad: ");
+        especialidad = sc.nextLine();
+        System.out.print("Area de evaluacion: ");
+        areaEvaluacion = sc.nextLine();
+    }
+
+    @Override
     public void mostrar() {
         super.mostrar();
+        System.out.println("Especialidad: " + especialidad);
+        System.out.println("Area de evaluacion: " + areaEvaluacion);
     }
 }

@@ -3,13 +3,22 @@ package proyectojava;
 import java.util.Scanner;
 
 public class Persona {
-    protected String ci;
-    protected String nombre;
-    protected String paterno;
-    protected String materno;
-    protected String telefono;
+    private String ci;
+    private String nombre;
+    private String paterno;
+    private String materno;
+    private String telefono;
 
-    public void leer(Scanner sc) {
+    public Persona() {
+        ci = "";
+        nombre = "";
+        paterno = "";
+        materno = "";
+        telefono = "";
+    }
+
+    public void leer() {
+        Scanner sc=new Scanner(System.in);
         System.out.print("CI: ");
         ci = sc.nextLine();
         System.out.print("Nombre: ");
@@ -24,7 +33,7 @@ public class Persona {
 
     public void mostrar() {
         System.out.println("CI: " + ci);
-        System.out.println("Nombre: " + nombre + " " + paterno + " " + materno);
+        System.out.println("Nombre Completo :  " + nombre + " " + paterno + " " + materno);
         System.out.println("Telefono: " + telefono);
     }
 }
