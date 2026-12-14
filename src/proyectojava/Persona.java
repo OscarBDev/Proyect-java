@@ -37,4 +37,23 @@ public class Persona implements Serializable{
         System.out.println("Nombre Completo :  " + nombre + " " + paterno + " " + materno);
         System.out.println("Telefono: " + telefono);
     }
+    public String getCi() {
+        return ci;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getPaterno() {
+        return paterno;
+    }
+
+    public String getMaterno() {
+        return materno;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
 }
