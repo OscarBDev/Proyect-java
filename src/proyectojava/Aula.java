@@ -3,11 +3,15 @@ package proyectojava;
 
 import java.util.Scanner;
 
+// importamos 
+import java.io.Serializable;
+
 /**
  *
  * @author oscarbdev
  */
-public class Aula {
+public class Aula implements Serializable{
+    
     private Educador p;
     private Nino[] n;
     private int cantNinos;
@@ -20,13 +24,20 @@ public class Aula {
         codigo = "";
     }
 
+    public void setP(Educador p) {
+        this.p = p;
+    }
+    
+
     public void leer() {
         Scanner sc=new Scanner(System.in);
         System.out.print("Codigo del aula: ");
         codigo = sc.nextLine();
-        System.out.println("-- Educador del aula --");
-        p = new Educador();
-        p.leer();
+        
+//        System.out.println("-- Educador del aula --");
+//        p = new Educador();
+//        p.leer();
+        
         do {
             System.out.print("Cantidad de ninos en el aula [0-50]: ");
             while (!sc.hasNextInt()) {

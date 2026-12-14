@@ -1,13 +1,14 @@
 
 package proyectojava;
 
+import java.io.Serializable;
 import java.util.Scanner;
 
 /**
  *
  * @author oscarbdev
  */
-public class Requisito {
+public class Requisito implements Serializable{
     private int edadMinima;
     private int edadMaxima;
     private String colorFolder;

@@ -1,8 +1,9 @@
 package proyectojava;
 
+import java.io.Serializable;
 import java.util.Scanner;
 
-public class Persona {
+public class Persona implements Serializable{
     private String ci;
     private String nombre;
     private String paterno;

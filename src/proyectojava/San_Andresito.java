@@ -1,17 +1,21 @@
 
 package proyectojava;
 
+import java.io.Serializable;
 import java.util.Scanner;
 
 /**
  *
  * @author oscarbdev
  */
-public class San_Andresito {
+public class San_Andresito implements Serializable{
     private String direccion;
     private String coreoElec;
     private String telefono;
-    private Aula a1, a2, a3, a4, a5, a6;
+    
+    private Aula a1, a2, a3;
+    // private Aula a4, a5, a6;
+    
     private int nroEmpleados;
     private Empleado[] e;
 
@@ -19,7 +23,8 @@ public class San_Andresito {
         direccion = "";
         coreoElec = "";
         telefono = "";
-        a1 = a2 = a3 = a4 = a5 = a6 = null;
+        a1 = a2 = a3 = null;
+        // a4 = a5 = a6 = null;
         nroEmpleados = 0;
         e = new Empleado[100];
     }
@@ -41,30 +46,54 @@ public class San_Andresito {
         coreoElec = sc.nextLine();
         System.out.print("Telefono: ");
         telefono = sc.nextLine();
+        
+        
+        // primero inconporamos a los educadores como empleados
+        System.out.println("-- Educador del aula --");
+        Educador e1 = new Educador();
+        e1.leer();
+        this.agregarEmpleado(e1);
+        
+        System.out.println("-- Educador del aula --");
+        Educador e2 = new Educador();
+        e2.leer();
+        this.agregarEmpleado(e2);
+        
+        System.out.println("-- Educador del aula --");
+        Educador e3 = new Educador();
+        e3.leer();
+        this.agregarEmpleado(e3);
+        
 
         System.out.println("===== Aula 1 =====");
         a1 = new Aula();
         a1.leer();
+        a1.setP(e1);
+        
         System.out.println("===== Aula 2 =====");
         a2 = new Aula();
         a2.leer();
+        a2.setP(e2);
+        
         System.out.println("===== Aula 3 =====");
         a3 = new Aula();
         a3.leer();
-        System.out.println("===== Aula 4 =====");
-        a4 = new Aula();
-        a4.leer();
-        System.out.println("===== Aula 5 =====");
-        a5 = new Aula();
-        a5.leer();
-        System.out.println("===== Aula 6 =====");
-        a6 = new Aula();
-        a6.leer();
+        a3.setP(e3);
+        
+//        System.out.println("===== Aula 4 =====");
+//        a4 = new Aula();
+//        a4.leer();
+//        System.out.println("===== Aula 5 =====");
+//        a5 = new Aula();
+//        a5.leer();
+//        System.out.println("===== Aula 6 =====");
+//        a6 = new Aula();
+//        a6.leer();
 
-        for (int i = 0; i < nroEmpleados; i++) {
-            System.out.println("===== Empleado " + (i + 1) + " =====");
-            e[i].leer();
-        }
+//        for (int i = 0; i < nroEmpleados; i++) {
+//            System.out.println("===== Empleado " + (i + 1) + " =====");
+//            e[i].leer();
+//        }
     }
 
     private void mostrarAula(int numero, Aula a) {
@@ -78,14 +107,7 @@ public class San_Andresito {
         System.out.println("Direccion: " + direccion);
         System.out.println("Correo: " + coreoElec);
         System.out.println("Telefono: " + telefono);
-
-        mostrarAula(1, a1);
-        mostrarAula(2, a2);
-        mostrarAula(3, a3);
-        mostrarAula(4, a4);
-        mostrarAula(5, a5);
-        mostrarAula(6, a6);
-
+        
         System.out.println("Numero de empleados: " + nroEmpleados);
         if (nroEmpleados != 0) {
             for (int i = 0; i < nroEmpleados; i++) {
@@ -93,5 +115,16 @@ public class San_Andresito {
                 e[i].mostrar();
             }
         }
+
+        System.out.println(" -------------------------------------------- ");
+        System.out.println("Aulas: ");
+        mostrarAula(1, a1);
+        mostrarAula(2, a2);
+        mostrarAula(3, a3);
+//        mostrarAula(4, a4);
+//        mostrarAula(5, a5);
+//        mostrarAula(6, a6);
+
+        
     }
 }

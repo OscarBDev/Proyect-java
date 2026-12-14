@@ -5,9 +5,10 @@ package proyectojava;
  *
  * @author oscarbdev
  */
+import java.io.Serializable;
 import java.util.Scanner;
 
-public class Empleado extends Persona {
+public class Empleado extends Persona implements Serializable{
     private String item;
     private String cargo;
 
