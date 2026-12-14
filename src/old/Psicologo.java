@@ -1,11 +1,12 @@
 
-package proyectojava;
+package old;
 
 /**
  *
  * @author oscarbdev
  */
 import java.util.Scanner;
+import proyectojava.Empleado;
 
 public class Psicologo extends Empleado {
     private String especialidad;
