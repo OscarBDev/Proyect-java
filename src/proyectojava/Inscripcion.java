@@ -1,13 +1,14 @@
 
 package proyectojava;
 
+import java.io.Serializable;
 import java.util.Scanner;
 
 /**
  *
  * @author oscarbdev
  */
-public class Inscripcion {
+public class Inscripcion implements Serializable{
     private String fecha;
     private boolean estado;
     private Requisito[] requisitos;

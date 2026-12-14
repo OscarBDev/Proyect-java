@@ -5,9 +5,10 @@ package proyectojava;
  *
  * @author oscarbdev
  */
+import java.io.Serializable;
 import java.util.Scanner;
 
-public class Tutor extends Persona {
+public class Tutor extends Persona implements Serializable{
     private int ru;
     private int cant_ninos;
     private Nino[] n;
