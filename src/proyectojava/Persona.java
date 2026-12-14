@@ -4,11 +4,11 @@ import java.io.Serializable;
 import java.util.Scanner;
 
 public class Persona implements Serializable{
-    private String ci;
-    private String nombre;
-    private String paterno;
-    private String materno;
-    private String telefono;
+    protected String ci;
+    protected String nombre;
+    protected String paterno;
+    protected String materno;
+    protected String telefono;
 
     public Persona() {
         ci = "";

@@ -1,8 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package proyectojava.vista;
+
+import proyectojava.*;
+import java.io.*;
 
 /**
  *
@@ -10,14 +10,79 @@ package proyectojava.vista;
  */
 public class MostrarEducadores extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MostrarEducadores.class.getName());
+    // private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MostrarEducadores.class.getName());
 
-    /**
-     * Creates new form MostrarDocentes
-     */
-    public MostrarEducadores() {
-        initComponents();
+    private ArchivoSan_Andresito archivo;
+    
+    public MostrarEducadores(){
+        this(new ArchivoSan_Andresito("san_andresito.dat"));
     }
+    
+    
+    public MostrarEducadores(ArchivoSan_Andresito archivo) {
+        initComponents();
+        this.archivo = archivo;
+        cargarEducadores();
+    }
+    
+    // clase para mostrar
+    private void cargarEducadores() {
+        areaLista.setEditable(false);
+        StringBuilder sb = new StringBuilder();
+
+        if (archivo == null) {
+            areaLista.setText("No se ha asignado el archivo.");
+            return;
+        }
+
+        // aqui para mostrar los datos de losm educadores
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("san_andresito.dat"))) {
+            while (true) {
+                San_Andresito centro = (San_Andresito) ois.readObject();
+
+                // arreglo de empleados de San_Andresito:
+                for (int i = 0; i < centro.getNroEmpleados(); i++) {
+                    Empleado emp = centro.getE(i);
+                    if (emp instanceof Educador) {
+                        Educador ed = (Educador) emp;
+                        sb.append("------------------------------\n");
+                        sb.append("Nombre: ").append(ed.getNombre()).append("\n");
+                        sb.append("Paterno: ").append(ed.getPaterno()).append("\n");
+                        sb.append("Materno: ").append(ed.getMaterno()).append("\n");
+                        sb.append("Código: ").append(ed.getCodigo()).append("\n");
+                        sb.append("Turno:       ").append(ed.getTurno()).append("\n");
+                        sb.append("Horario:     ").append(ed.getHorario()).append("\n");
+                    }
+                }
+            }
+        } catch (EOFException e) {
+            // Fin normal del archivo serializado
+        } catch (Exception e) {
+            sb.append("Error al leer educadores: ").append(e.getMessage()).append("\n");
+        }
+
+        if (sb.length() == 0) {
+            sb.append("No hay educadores registrados.");
+        }
+
+        areaLista.setText(sb.toString());
+        areaLista.setCaretPosition(0);
+    }
+    
+    
+    
+    /// -----------------------------------------------------------
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,10 +114,13 @@ public class MostrarEducadores extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrollLista, javax.swing.GroupLayout.DEFAULT_SIZE, 551, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(panelTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(panelTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 545, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addComponent(scrollLista, javax.swing.GroupLayout.PREFERRED_SIZE, 507, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -70,27 +138,27 @@ public class MostrarEducadores extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MostrarEducadores().setVisible(true));
-    }
+//    public static void main(String args[]) {
+//        /* Set the Nimbus look and feel */
+//        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+//        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+//         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+//         */
+//        try {
+//            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+//                if ("Nimbus".equals(info.getName())) {
+//                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+//                    break;
+//                }
+//            }
+//        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+//            logger.log(java.util.logging.Level.SEVERE, null, ex);
+//        }
+//        //</editor-fold>
+//
+//        /* Create and display the form */
+//        java.awt.EventQueue.invokeLater(() -> new MostrarEducadores().setVisible(true));
+//    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextArea areaLista;

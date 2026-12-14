@@ -36,5 +36,42 @@ public class Educador extends Empleado implements Serializable{
         System.out.println("Turno: " + turno);
         System.out.println("Horario: " + horario);
     }
+    
+    
+    // geteres an seters 
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getTurno() {
+        return turno;
+    }
+
+    public String getHorario() {
+        return horario;
+    }
+
+    public String getCi() {
+        return ci;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getPaterno() {
+        return paterno;
+    }
+
+    public String getMaterno() {
+        return materno;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+    
+    
 }
 

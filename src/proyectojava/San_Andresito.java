@@ -127,4 +127,40 @@ public class San_Andresito implements Serializable{
 
         
     }
+    
+    
+    // geters and setters 
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public String getCoreoElec() {
+        return coreoElec;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public Aula getA1() {
+        return a1;
+    }
+
+    public Aula getA2() {
+        return a2;
+    }
+
+    public Aula getA3() {
+        return a3;
+    }
+
+    public int getNroEmpleados() {
+        return nroEmpleados;
+    }
+
+    public Empleado getE(int i) {
+        return e[i];
+    }
+    
 }

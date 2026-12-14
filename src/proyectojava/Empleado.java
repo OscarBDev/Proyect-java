@@ -30,4 +30,37 @@ public class Empleado extends Persona implements Serializable{
         System.out.println("Item: " + item);
         System.out.println("Cargo: " + cargo);
     }
+    
+    
+    // geters
+    public String getCi() {
+        return ci;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getPaterno() {
+        return paterno;
+    }
+
+    public String getMaterno() {
+        return materno;
+    }
+
+    
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public String getItem() {
+        return item;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+    
+    
 }

@@ -97,26 +97,26 @@ public class Problema1 extends javax.swing.JFrame {
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         String placa = txtPlaca.getText().trim();
 
-        if (placa.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Escriba la placa del auto.");
-            return;
-        }
-
-        try {
-            Auto auto = archivo.buscar(placa);
-
-            if (auto == null) {
-                JOptionPane.showMessageDialog(this,
-                    "No existe un auto con la placa " + placa + ".");
-                return;
-            }
-
-            new PantallaEditarVisual(archivo, auto, this).setVisible(true);
-
-        } catch (IOException | ClassNotFoundException e) {
-            JOptionPane.showMessageDialog(this,
-                "Error al leer el archivo: " + e.getMessage());
-        }
+//        if (placa.isEmpty()) {
+//            JOptionPane.showMessageDialog(this, "Escriba la placa del auto.");
+//            return;
+//        }
+//
+//        try {
+//            Auto auto = archivo.buscar(placa);
+//
+//            if (auto == null) {
+//                JOptionPane.showMessageDialog(this,
+//                    "No existe un auto con la placa " + placa + ".");
+//                return;
+//            }
+//
+//            new PantallaEditarVisual(archivo, auto, this).setVisible(true);
+//
+//        } catch (IOException | ClassNotFoundException e) {
+//            JOptionPane.showMessageDialog(this,
+//                "Error al leer el archivo: " + e.getMessage());
+//        }
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
